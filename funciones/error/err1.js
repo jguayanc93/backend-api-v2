@@ -213,6 +213,37 @@ const error_corrector=(res,mensaje)=>{
         case "factura desconocida":
             res.status(403).json({"status":mensaje,"codigo":3,"msg":"la factura no existe, no es suya, esta anulada o ya tiene guia emitida"})
             break;
+        /////programador (02/12/2026)
+        case "factura invalida":
+            res.status(400).json({"status":mensaje,"codigo":2,"msg":"falta el numero de factura o boleta, o no tiene la forma F009-0649171"})
+            break;
+        case "factura anulada":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"la factura esta anulada; no se manda al almacen"})
+            break;
+        case "factura con guia":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"la factura ya tiene guia o nota de despacho; el almacen ya la atendio"})
+            break;
+        case "entrega no programable":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"solo se programan las entregas por ventanilla, Lima y provincia"})
+            break;
+        case "almacen no programable":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"solo se programan facturas de los almacenes Principal y M&M; las de otros almacenes se coordinan por oficio y correo"})
+            break;
+        case "factura fuera de plazo":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"la factura tiene mas de 15 dias; ya no se programa desde la intranet"})
+            break;
+        case "factura ya programada":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"la factura ya esta en la cola del almacen"})
+            break;
+        case "almacen ocupado":
+            res.status(503).json({"status":mensaje,"codigo":1,"msg":"el almacen esta actualizando estos documentos; reintente en unos segundos"})
+            break;
+        case "factura sin productos":
+            res.status(409).json({"status":mensaje,"codigo":3,"msg":"la factura no tiene productos que recoger en el almacen"})
+            break;
+        case "fecha fuera de rango":
+            res.status(400).json({"status":mensaje,"codigo":2,"msg":"la fecha no puede ser futura ni anterior al rango permitido (15 dias para programar, 16 para el seguimiento)"})
+            break;
         case "cliente ajeno":
             res.status(403).json({"status":mensaje,"codigo":3,"msg":"el cliente no existe o no es de este vendedor"})
             break;

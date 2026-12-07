@@ -4,8 +4,13 @@ const {Request,TYPES} = require('../../conexion/cadena')
 let despacho_dia_elegido = (resolve,reject,conexion,galleta,body)=>{
 
     let vendedor= galleta.codigo;
-    let fecha_elegida= body.dia;
-    let dia= fecha_elegida.substring(8);
+    /////sin "dia" (o sin el formato AAAA/MM/DD) reventaba y dejaba la conexion tomada
+    let fecha_elegida= body && typeof body.dia === 'string' ? body.dia.trim() : '';
+    if(!/^[0-9]{4}[-/][0-9]{2}[-/][0-9]{2}$/.test(fecha_elegida)){
+        conexion.close();
+        return reject("fecha invalida");
+    }
+    let dia= String(Number(fecha_elegida.substring(8)));
 
     let sq_sql="select CONVERT(varchar,a.fecha,111),a.ndocu,a.nomcli,(case a.TipEnt when 1 then 'ventanilla' when 3 then 'Lima' when 4 then 'Provincia' end) from mst01fac a LEFT OUTER JOIN tbl01_api_programar b on (a.ndocu=b.documento) where b.documento IS NULL AND YEAR(a.fecha)=YEAR(GETDATE()) AND MONTH(a.fecha)=MONTH(GETDATE()) and DAY(a.fecha)=@dia AND cdocu in('01','03') AND a.flag<>'*' AND a.cdge='' AND codven_usu=@codven";
     let consulta= new Request(sq_sql,(err,rowCount,rows)=>{

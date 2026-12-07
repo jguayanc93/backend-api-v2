@@ -107,7 +107,7 @@ function registrar(req,res,modulo,accion,cuerpo){
     /////sobre que documento: el numero de cotizacion o pedido; en las acciones del grupo 25, el de
     /////la cotizacion ajustada, el codigo de la marca o la solicitud de ajuste
     const documento = c.documento || c.ndocu || data.ndocu ||
-                      b.ndocu || b.npedi || b.doc || b.ncoti ||
+                      b.ndocu || b.npedi || b.doc || b.ncoti || b.documento || b.factura ||
                       (typeof data.codmar === 'string' ? data.codmar : null) || b.codmar ||
                       (b.id != null ? `solicitud ${b.id}` : null) || null;
     /////el mensaje de error (si lo hubo) y un resumen de lo que se pidio

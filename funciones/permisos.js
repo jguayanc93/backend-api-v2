@@ -63,8 +63,12 @@ const lista={
     "clientes":[20,25,34]
 }
 
+/////mandar sus facturas y boletas al almacen (02/12/2026: grupos 20 y 25; solo las propias).
+/////El 34 salio: no lo tenia en el menu y no tiene facturas propias que programar.
 const programador={
-    "entregar":[20,34],
+    "entregar":[20,25],
+    /////ver en que va dentro del almacen lo que ya programo (solo lectura)
+    "seguimiento":[20,25],
     "retirar":[]
 }
 

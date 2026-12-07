@@ -6,7 +6,8 @@ const prom=["promocion","Permite adjuntar y retirar promociones"];
 const listas=["listas","Lista tus ventas realizadas"];
 const cuota=["cuota","Ver el avance de las cuotas"];
 const reporte=["reporte","Permite sacar reportes de marcas"];
-const despachador=["programador","Permite entregar factura a almacen"];
+/////02/12/2026: el texto suma el seguimiento dentro del almacen
+const despachador=["programador","Manda tus facturas y boletas al almacen y sigue en que van"];
 const marcas=["marcas","Elige y administra tus marcas del mes"];
 const ajuste=["ajuste","Pide al especialista de la marca que ajuste el precio de tus cotizaciones y pedidos"];
 /////"listaprecios" y no "reporte": esa clave es el menu de reportes por marca del grupo 25 (2026-10-28)
@@ -44,7 +45,9 @@ const grp25={
     [cobertura_marcas[0]]:cobertura_marcas[1],
     [ajuste_recibidas[0]]:ajuste_recibidas[1],
     [vendedormes[0]]:vendedormes[1],
-    [coti[0]]:coti[1]
+    [coti[0]]:coti[1],
+    /////02/12/2026: programa sus propias facturas y boletas, como el grupo 20
+    [despachador[0]]:despachador[1]
 };
 /////grupo 34 (jefe de zona, por ahora solo como jefe del grupo 20; decidido el 2026-10-22).
 /////pedido, listas, factura, promocion, cuota y programador salieron del menu; sus permisos en
